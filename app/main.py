@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 
+<<<<<<< HEAD
 from app.api.routes import health
 
 app = FastAPI(
@@ -21,3 +22,24 @@ app = FastAPI(
 
 app.include_router(health.router)
 app.include_router(chat.router, prefix="/api/v1")
+=======
+from app.api.routes.chat import (
+    router as chat_router,
+)
+from app.api.routes.health import (
+    router as health_router,
+)
+
+
+app = FastAPI(
+    title="AI Knowledge Assistant",
+    description=(
+        "API evolutiva para el curso "
+        "de Ingeniería de Sistemas de IA."
+    ),
+    version="0.1.0",
+)
+
+app.include_router(health_router)
+app.include_router(chat_router)
+>>>>>>> profe/main

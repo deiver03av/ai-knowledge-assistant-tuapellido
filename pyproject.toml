@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 [project]
 name = "ai-knowledge-assistant"
 version = "0.1.0"
@@ -17,10 +18,13 @@ dev = [
     "pytest-asyncio>=0.23",
 ]
 
+=======
+>>>>>>> profe/main
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
+<<<<<<< HEAD
 [tool.setuptools.packages.find]
 include = ["app*"]
 
@@ -28,3 +32,33 @@ include = ["app*"]
 asyncio_mode = "auto"
 testpaths = ["tests"]
 pythonpath = ["."]
+=======
+[project]
+name = "ai-knowledge-assistant"
+version = "0.1.0"
+description = "Enterprise AI Knowledge Assistant"
+requires-python = ">=3.12"
+
+dependencies = [
+    "fastapi[standard]",
+    "pydantic",
+    "httpx",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.fastapi]
+entrypoint = "app.main:app"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+>>>>>>> profe/main
