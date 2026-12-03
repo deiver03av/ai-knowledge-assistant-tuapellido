@@ -1,29 +1,3 @@
-<<<<<<< HEAD
-# Entorno virtual
-.venv/
-venv/
-
-# Cachés
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.ruff_cache/
-.mypy_cache/
-
-# Secretos y configuración local
-.env
-.env.*
-
-# Artefactos locales
-*.egg-info/
-dist/
-build/
-.coverage
-htmlcov/
-.vscode/
-.idea/
-.DS_Store
-=======
 __pycache__/
 *.py[cod]
 
@@ -47,4 +21,4 @@ venv/
 
 ai_knowledge_assistant.egg-info/
 ./ai_knowledge_assistant.egg-info
->>>>>>> profe/main
+data/
