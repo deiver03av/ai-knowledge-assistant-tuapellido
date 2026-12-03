@@ -1,40 +1,33 @@
-<<<<<<< HEAD
+
 from pydantic import BaseModel, Field
 
 
 class ChatRequest(BaseModel):
-    """Entrada del endpoint de chat."""
-
     question: str = Field(
-        ...,
         min_length=3,
         max_length=2000,
-        description="Pregunta del usuario (3 a 2000 caracteres).",
-=======
-from pydantic import BaseModel, ConfigDict, Field
-
-
-class ChatRequest(BaseModel):
-    model_config = ConfigDict(
-        str_strip_whitespace=True,
+        description="Pregunta del usuario",
     )
 
-    question: str = Field(
-        min_length=3,
-        max_length=2000,
->>>>>>> profe/main
-        examples=["¿Qué es FastAPI?"],
+    temperature: float = Field(
+        default=0.3,
+        ge=0,
+        le=1.5,
+    )
+
+    top_p: float = Field(
+        default=1.0,
+        gt=0,
+        le=1,
+    )
+
+    max_tokens: int = Field(
+        default=300,
+        ge=1,
+        le=2000,
     )
 
 
 class ChatResponse(BaseModel):
-<<<<<<< HEAD
-    """Salida del endpoint de chat."""
-
     answer: str
-    provider: str
-    
-=======
-    answer: str
-    provider: str
->>>>>>> profe/main
+    model: str
